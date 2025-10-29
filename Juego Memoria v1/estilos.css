@@ -1,0 +1,12 @@
+.altura-img{
+    height: 150px;
+    border-radius: 15px;
+}
+.tiempo-agotado{
+    font-size: 20px;
+    color: red;
+}
+.tablero div img:hover{
+    transform: scale(1.2);
+    box-shadow: 6px 4px 5px 0px rgba(0,0,0,0.75);
+}
