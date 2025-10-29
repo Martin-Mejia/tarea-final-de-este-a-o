@@ -58,9 +58,12 @@ let tablero = d.querySelector(".tablero");
 let imagenNombre = [];
 let imagenId = [];
 let aciertos = 0;
+let totalIntentos = 0;
 let nivel = 1;
 let intentos = 0;
+let tiempoSobrante = 0;
 let tiempo = 120;
+let totalTiempo = 0;
 let mostrarNivel = d.querySelector(".nivel");
 let mostrarIntentos = d.querySelector(".intentos");
 let mostrarTiempo = d.querySelector(".tiempo");
@@ -74,6 +77,7 @@ let sonidoCorrecto = new Audio("./sonidos/good.mp3");
 let sonidoError = new Audio("./sonidos/fail.mp3");
 let sonidoGanar = new Audio("./sonidos/finish.mp3");
 let sonidoPerder = new Audio("./sonidos/game-over.mp3");
+let mostrarJugador = d.querySelector(".Jugador")
 
 function reproducirSonido(sonido) {
     sonido.pause();
@@ -83,10 +87,11 @@ function reproducirSonido(sonido) {
 
 btnInicio.addEventListener("click", function(){
     btnInicio.disabled = true;
-    iniciarTiempo();
-    agregarImagnes();
+    agregarImagnes(); 
     mostrarNivel.textContent = nivel;
+    ventanaModal();   
 });
+
 
 function iniciarTiempo() {
     clearInterval(tiempoTranscurrido);
@@ -175,6 +180,10 @@ function compararImg() {
 
     if (nivel === 1 && aciertos === 6) {
         alert("Felicidades, pasaste al siguiente nivel :D");
+        totalIntentos += intentos;
+        totalTiempo += tiempo;
+        tiempoSobrante += (120 - tiempo);
+        console.log(datosJugador);
         reproducirSonido(sonidoGanar);
         nivel++;
         tiempo = 90;
@@ -183,7 +192,7 @@ function compararImg() {
         alert("Pasaste al tercer nivel :O");
         reproducirSonido(sonidoGanar);
         nivel++;
-        tiempo = 60;
+        tiempo = 75;
         reiniciarNivel();
     } else if (nivel === 3 && aciertos === 10) {
         alert("¡Ganaste el juego, por ahora qB)!");
@@ -202,3 +211,26 @@ function reiniciarNivel() {
     iniciarTiempo();
     agregarImagnes();
 }
+
+
+function ventanaModal() {
+    let mostrarModal = new bootstrap.Modal(document.getElementById('exampleModal'));
+    let inputJugador = d.querySelector(".nombre-jugador");
+    let btnJugador = d.querySelector(".Registrar-jugador");
+    let mostrarJugador = d.querySelector(".Jugador"); 
+
+    mostrarModal.show();
+
+    btnJugador.addEventListener("click", () => {
+        if (inputJugador.value.trim() === "") {
+            alert("Por favor, ingresa un nombre de jugador");
+            return;
+        }
+
+        mostrarJugador.textContent = inputJugador.value;
+        mostrarModal.hide();
+
+        iniciarTiempo();
+    });
+}
+
