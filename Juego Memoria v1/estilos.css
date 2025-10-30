@@ -1,12 +1,111 @@
-.altura-img{
-    height: 150px;
+.altura-img {
+  height: 150px;
+  border-radius: 15px;
+}
+
+.tiempo-agotado {
+  font-size: 20px;
+  color: red;
+}
+
+.tablero div img:hover {
+  transform: scale(1.2);
+  box-shadow: 6px 4px 5px 0px rgba(0,0,0,0.75);
+}
+
+/* ====== Fondos ====== */
+.fondo1 {
+  background-image: url(./imagenes/mapamundo.svg);
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+}
+.fondo2 {
+  background-image: url(./imagenes/fondocharro.jpg);
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+}
+.fondo3 {
+  background-image: url(./imagenes/fondolol.jpg);
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+}
+
+/* ====== Modal ====== */
+.modal-dialog {
+  max-width: 400px;
+  margin: 1.75rem auto;
+}
+
+.modal-content {
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 576px) {
+  .modal-dialog {
+    max-width: 90%;
+  }
+}
+
+/* ====== Tablero ====== */
+.tablero .col {
+  padding: 8px;
+}
+
+/* ====== Cartas (base) ====== */
+.tablero img {
+  width: 100%;
+  aspect-ratio: 1 / 1;           
+  object-fit: cover;             
+  object-position: center center;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+  background-color: #f8f9fa;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* ====== Hover ====== */
+.tablero img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+/* ====== Tamaños específicos ====== */
+
+/* 📱 Celulares (pantallas pequeñas) */
+@media (max-width: 576px) {
+  .altura-img {
+    height: 100px; /* más pequeñas */
+  }
+  .tablero img {
+    border-radius: 10px;
+  }
+}
+
+/* 💊 Tablets (pantallas medianas) */
+@media (min-width: 577px) and (max-width: 992px) {
+  .altura-img {
+    height: 130px; /* tamaño intermedio */
+  }
+  .tablero img {
+    border-radius: 12px;
+  }
+}
+
+/* 💻 PCs o pantallas grandes */
+@media (min-width: 993px) {
+  .altura-img {
+    height: 180px; /* más grandes en escritorio */
+  }
+  .tablero img {
     border-radius: 15px;
+  }
 }
-.tiempo-agotado{
-    font-size: 20px;
-    color: red;
-}
-.tablero div img:hover{
-    transform: scale(1.2);
-    box-shadow: 6px 4px 5px 0px rgba(0,0,0,0.75);
-}
+
+
+
+

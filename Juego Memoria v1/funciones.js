@@ -71,6 +71,14 @@ let mostrarAciertos = d.querySelector(".aciertos");
 let tiempoTranscurrido;
 let btnInicio = d.querySelector(".btn-iniciar");
 let imagenNivel;
+let tabla = d.querySelector(".records tbody")
+d.addEventListener("DOMContentLoaded", () => {
+    mostrarDatos();
+    fondoBody.classList.add("fondo1");
+});
+
+let fondoBody = d.querySelector("body");
+
 
 let sonidoSeleccionar = new Audio("./sonidos/select.mp3");
 let sonidoCorrecto = new Audio("./sonidos/good.mp3");
@@ -180,25 +188,30 @@ function compararImg() {
 
     if (nivel === 1 && aciertos === 6) {
         alert("Felicidades, pasaste al siguiente nivel :D");
+        fondoBody.classList.replace("fondo1", "fondo2");
         totalIntentos += intentos;
         totalTiempo += tiempo;
         tiempoSobrante += (120 - tiempo);
-        console.log(datosJugador);
         reproducirSonido(sonidoGanar);
         nivel++;
         tiempo = 90;
         reiniciarNivel();
     } else if (nivel === 2 && aciertos === 8) {
         alert("Pasaste al tercer nivel :O");
+        fondoBody.classList.replace("fondo2", "fondo3");
+                totalIntentos += intentos;
+        totalTiempo += tiempo;
+        tiempoSobrante += (90 - tiempo);
         reproducirSonido(sonidoGanar);
         nivel++;
         tiempo = 75;
         reiniciarNivel();
-    } else if (nivel === 3 && aciertos === 10) {
-        alert("¡Ganaste el juego, por ahora qB)!");
-        reproducirSonido(sonidoGanar);
-        setTimeout(() => location.reload(), 3000);
-    }
+} else if (nivel === 3 && aciertos === 10) {
+    alert("¡Ganaste el juego, por ahora qB)!");
+    reproducirSonido(sonidoGanar);
+    obtenerDatos(); // <-- guarda los datos del jugador
+    setTimeout(() => location.reload(), 3000);
+}
 }
 
 function reiniciarNivel() {
